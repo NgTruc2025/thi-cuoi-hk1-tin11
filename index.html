@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra cuối HK1 — Tin học 11 (Mã 1-2-3-4)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f2f5f9; color: #1c2733; font-size: 17px; line-height: 1.55; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { margin: 6px 0 4px; font-size: 28px; color: #0b5394; }
+  header p { margin: 2px 0; color: #555; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #d7e0ea; border-radius: 12px; padding: 22px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .card h2 { margin-top: 0; font-size: 20px; color: #0b5394; }
+  label.lbl { display: block; font-weight: bold; margin: 14px 0 6px; }
+  input[type=text], input[type=password], select, textarea {
+    width: 100%; padding: 12px; font-size: 17px; border: 1.5px solid #b9c6d4; border-radius: 8px; background: #fff; color: #1c2733;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #0b5394; box-shadow: 0 0 0 3px rgba(11,83,148,.15); }
+  .test-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .test-cards { grid-template-columns: 1fr; } }
+  .test-card { display: block; border: 2px solid #b9c6d4; border-radius: 12px; padding: 16px; cursor: pointer; background: #fbfdff; }
+  .test-card:hover { border-color: #0b5394; }
+  .test-card input { margin-right: 8px; transform: scale(1.3); }
+  .test-card b { font-size: 18px; color: #0b5394; }
+  .test-card span { display: block; margin-top: 6px; color: #444; font-size: 15px; }
+  .test-card:has(input:checked) { border-color: #0b5394; background: #e8f1fa; }
+  .rules { background: #fff8e1; border: 1px solid #f0d48a; border-radius: 10px; padding: 14px 18px; font-size: 16px; }
+  .rules li { margin: 5px 0; }
+  .btn { display: inline-block; border: none; border-radius: 10px; padding: 14px 28px; font-size: 18px; font-weight: bold; cursor: pointer; background: #0b5394; color: #fff; }
+  .btn:hover { background: #084273; }
+  .btn:disabled { background: #9db3c7; cursor: not-allowed; }
+  .btn-danger { background: #b3261e; }
+  .btn-danger:hover { background: #8f1d17; }
+  .btn-secondary { background: #e8eef4; color: #0b5394; border: 1px solid #b9c6d4; }
+  .center { text-align: center; }
+  .muted { color: #666; font-size: 15px; }
+  .err { color: #b3261e; font-weight: bold; margin-top: 10px; }
+  .hidden { display: none !important; }
+  .linklike { background: none; border: none; color: #0b5394; text-decoration: underline; cursor: pointer; font-size: 15px; padding: 6px; }
+
+  /* --- Màn hình thi --- */
+  .topbar { position: sticky; top: 0; z-index: 20; background: #0b5394; color: #fff; border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .topbar .timer { font-size: 30px; font-weight: bold; letter-spacing: 1px; }
+  .topbar .timer.low { color: #ffb4ab; }
+  .topbar .info { font-size: 16px; }
+  .topbar .btn { padding: 10px 18px; font-size: 16px; }
+  .warn { background: #fdecea; border: 2px solid #b3261e; color: #7a1a14; border-radius: 10px; padding: 14px 18px; font-size: 17px; font-weight: bold; margin-bottom: 14px; }
+  .nav { position: sticky; top: 86px; z-index: 15; background: #fff; border: 1px solid #d7e0ea; border-radius: 12px; padding: 10px 12px; margin-bottom: 16px; }
+  .nav .nav-title { font-weight: bold; font-size: 15px; color: #0b5394; margin-bottom: 8px; }
+  .nav button { min-width: 40px; height: 40px; margin: 3px; font-size: 15px; font-weight: bold; border-radius: 8px; border: 1.5px solid #b9c6d4; background: #fff; color: #1c2733; cursor: pointer; }
+  .nav button.done { background: #0b5394; border-color: #0b5394; color: #fff; }
+  .nav button.current { outline: 3px solid #f0b429; }
+  .q { background: #fff; border: 1px solid #d7e0ea; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .q .q-head { font-weight: bold; font-size: 18px; color: #0b5394; margin-bottom: 8px; }
+  .q .stem { font-size: 18px; margin-bottom: 12px; }
+  .opt { display: block; padding: 10px 12px; border: 1.5px solid #d7e0ea; border-radius: 9px; margin: 8px 0; cursor: pointer; font-size: 17px; }
+  .opt:hover { border-color: #0b5394; background: #f2f7fc; }
+  .opt input { margin-right: 10px; transform: scale(1.25); }
+  .opt:has(input:checked) { border-color: #0b5394; background: #e8f1fa; }
+  .ctx { background: #eef4fa; border-left: 5px solid #0b5394; padding: 12px 16px; border-radius: 6px; font-size: 17px; margin-bottom: 12px; }
+  .ds-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px solid #e3e9f0; padding: 12px 4px; }
+  .ds-row .st-text { flex: 1 1 420px; font-size: 17px; }
+  .ds-row .st-choice { white-space: nowrap; font-size: 17px; }
+  .ds-row .st-choice label { margin-left: 14px; cursor: pointer; }
+  .ds-row .st-choice input { transform: scale(1.25); margin-right: 6px; }
+  textarea.practical { min-height: 180px; font-family: Consolas, "Courier New", monospace; font-size: 16px; }
+  .big-score { font-size: 44px; font-weight: bold; color: #0b5394; margin: 10px 0; }
+  table.res { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.res th, table.res td { border: 1px solid #c9d4e0; padding: 8px; text-align: left; vertical-align: top; }
+  table.res th { background: #e8f1fa; color: #0b5394; }
+  table.res tr:nth-child(even) td { background: #f7fafc; }
+  .scroll-x { overflow-x: auto; }
+  details summary { cursor: pointer; color: #0b5394; font-weight: bold; }
+  details pre { white-space: pre-wrap; word-break: break-word; background: #f2f5f9; padding: 10px; border-radius: 8px; font-size: 14px; }
+
+  .btn,.opt,.ds-row label,.nav button{min-height:48px}
+  .opt{display:flex;align-items:center;gap:8px}
+  #modalOverlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+  #modalBox{background:#fff;color:#1c2733;border-radius:14px;max-width:480px;width:100%;padding:24px;font-size:18px}
+  #modalBox .row{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+  @media (min-width:1400px){body{font-size:20px}.wrap{max-width:1100px}}
+  @media (max-width:640px){.topbar{flex-wrap:wrap}.btn{padding:14px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Kiểm tra cuối học kì I — Tin học 11</h1>
+    <p>Trường THPT Giá Rai &bull; Làm bài trên máy tính &bull; Thời gian: 45 phút</p>
+  </header>
+
+  <!-- ================= MÀN HÌNH BẮT ĐẦU ================= -->
+  <div id="screen-start">
+    <div class="card">
+      <h2>1. Chọn đề kiểm tra</h2>
+      <div class="test-cards">
+        <label class="test-card">
+          <input type="radio" name="test" value="tin11-cuoi-hk1-m1" checked>
+          <b>Mã 1</b>
+          <span>16 câu trắc nghiệm + 1 bài thực hành SQL, 45 phút. Trắc nghiệm 8 điểm, thực hành 2 điểm (giáo viên chấm sau).</span>
+        </label>
+        <label class="test-card">
+          <input type="radio" name="test" value="tin11-cuoi-hk1-m2">
+          <b>Mã 2</b>
+          <span>16 câu trắc nghiệm + 1 bài thực hành SQL, 45 phút. Trắc nghiệm 8 điểm, thực hành 2 điểm (giáo viên chấm sau).</span>
+        </label>
+        <label class="test-card">
+          <input type="radio" name="test" value="tin11-cuoi-hk1-m3">
+          <b>Mã 3</b>
+          <span>16 câu trắc nghiệm + 1 bài thực hành SQL, 45 phút. Trắc nghiệm 8 điểm, thực hành 2 điểm (giáo viên chấm sau).</span>
+        </label>
+        <label class="test-card">
+          <input type="radio" name="test" value="tin11-cuoi-hk1-m4">
+          <b>Mã 4</b>
+          <span>16 câu trắc nghiệm + 1 bài thực hành SQL, 45 phút. Trắc nghiệm 8 điểm, thực hành 2 điểm (giáo viên chấm sau).</span>
+        </label>
+      </div>
+
+      <label class="lbl" for="hoTen">2. Họ và tên học sinh</label>
+      <input type="text" id="hoTen" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="off">
+
+      <label class="lbl" for="lop">3. Lớp</label>
+      <select id="lop"></select>
+
+      <div class="rules" style="margin-top:18px">
+        <b>Quy định làm bài:</b>
+        <ul>
+          <li>Thời gian làm bài: <b>45 phút</b>. Hết giờ hệ thống tự nộp bài.</li>
+          <li><b>Không chuyển tab, không rời khỏi cửa sổ làm bài.</b> Mỗi lần rời khỏi được tính 1 lần vi phạm.</li>
+          <li>Bài làm ở chế độ <b>toàn màn hình</b>. Thoát toàn màn hình cũng được tính 1 lần vi phạm.</li>
+          <li><b>3 lần vi phạm sẽ tự nộp bài</b> và bài được đánh dấu <b>VI PHẠM</b>.</li>
+          <li>Mỗi học sinh chỉ làm bài <b>1 lần duy nhất</b>.</li>
+          <li>Bài thực hành do <b>giáo viên chấm sau</b>. <b>Điểm không hiển thị khi nộp bài</b>; giáo viên sẽ công bố điểm sau.</li>
+        </ul>
+      </div>
+
+      <div class="center" style="margin-top:20px">
+        <button class="btn" id="btnStart" onclick="batDauLamBai()">Bắt đầu làm bài</button>
+        <div class="err hidden" id="startError"></div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <!-- ================= MÀN HÌNH THI ================= -->
+  <div id="screen-exam" class="hidden">
+    <div class="topbar">
+      <div>
+        <div class="timer" id="timer">45:00</div>
+        <div class="info" id="examInfo"></div>
+      </div>
+      <div class="info" id="progress">Đã làm 0/0 câu</div>
+      <div class="info" id="violInfo">Vi phạm: 0 lần</div>
+      <button class="btn btn-secondary" type="button" onclick="vaoToanManHinh()">Toàn màn hình</button>
+      <button class="btn btn-danger" id="btnSubmit" onclick="nopBai(true)">Nộp bài</button>
+    </div>
+
+    <div class="warn hidden" id="warnBanner"></div>
+
+    <div class="nav" id="navigator">
+      <div class="nav-title">Câu hỏi — bấm số để chuyển nhanh:</div>
+      <div id="navButtons"></div>
+    </div>
+
+    <div id="examArea"></div>
+
+    <div class="center" style="margin-top:10px">
+      <button class="btn btn-danger" id="btnSubmit2" onclick="nopBai(true)">Nộp bài</button>
+    </div>
+  </div>
+
+  <!-- ================= MÀN HÌNH KẾT QUẢ ================= -->
+  <div id="screen-result" class="hidden">
+    <div class="card center">
+      <h2>Đã nộp bài thành công</h2>
+      <p id="resultWho" class="muted"></p>
+      <div id="resultScore"></div>
+      <p id="resultViol" class="muted"></p>
+      <p class="muted">Em giữ trật tự và chờ hướng dẫn tiếp theo của giáo viên.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+var LOP_THEO_DE = {
+  'tin11-cuoi-hk1-m1': ['11T6', '11T8', '11X3', '11X5', '11X7'],
+  'tin11-cuoi-hk1-m2': ['11T6', '11T8', '11X3', '11X5', '11X7'],
+  'tin11-cuoi-hk1-m3': ['11T6', '11T8', '11X3', '11X5', '11X7'],
+  'tin11-cuoi-hk1-m4': ['11T6', '11T8', '11X3', '11X5', '11X7']
+};
+var LETTERS = ['A', 'B', 'C', 'D'];
+var MAX_VIOLATIONS = 3;
+function tenMaDe(testId) { var m = /-m(\d)$/.exec(testId || ''); return m ? 'Mã ' + m[1] : ''; }
+
+var state = {
+  testId: 'tin11-cuoi-hk1-m1',
+  hoTen: '',
+  lop: '',
+  attemptId: null,
+  durationSeconds: 2700,
+  remaining: 2700,
+  timerId: null,
+  mcq: [],
+  ds: [],
+  practical: null,
+  totalQuestions: 0,
+  violations: 0,
+  lastViolationAt: 0,
+  submitted: false,
+  examActive: false
+};
+
+function $(id) { return document.getElementById(id); }
+
+
+var ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxn1CR2LLzsQpixNpkl_eSMPHEtTgBMRm2g2dOkg5qhdG1tOW7-ZAHyG5SqyxtwRVkj/exec";
+var TOKEN_GH = "gh-tin11-97483ff82a90420b";
+var BANK = {"tin11-cuoi-hk1-m1": {"test": "tin11-cuoi-hk1-m1", "title": "Kiểm tra cuối học kì I — Tin học 11 (Mã 1)", "duration_minutes": 45, "part1": [{"id": "C1", "level": "VD", "lesson": "Bài 14", "stem": "Câu lệnh SQL nào tạo bảng casi gồm hai trường Sid (kiểu CHAR(4)) và TenCS (kiểu VARCHAR(128))?", "options": ["CREATE TABLE casi (Sid CHAR(4), TenCS VARCHAR(128));", "CREATE casi (Sid CHAR(4), TenCS VARCHAR(128));", "SELECT Sid, TenCS FROM casi WHERE Sid = 'TK';", "INSERT INTO casi (Sid, TenCS) VALUES ('TK', 'Trần Khánh');"], "correct": 0}, {"id": "C2", "level": "TH", "lesson": "Bài 7", "stem": "Để tìm kiếm thông báo tuyển sinh của một trường đại học dưới dạng tệp PDF, cần bổ sung cụm từ nào vào từ khóa tìm kiếm?", "options": ["filetype:doc", "filetype:pdf", "type:pdf", "format:pdf"], "correct": 1}, {"id": "C3", "level": "VD", "lesson": "Bài 13", "stem": "Bảng lichphong lưu lịch đặt phòng thực hành với các bản ghi: (D01, P101, Tiết 1, Thứ 2); (D02, P101, Tiết 2, Thứ 2); (D03, P102, Tiết 1, Thứ 2). Trường nào xác định duy nhất mỗi bản ghi để làm khoá chính?", "options": ["Trường Phong", "Trường MaDat", "Trường Tiet", "Trường Thu"], "correct": 1}, {"id": "C4", "level": "NB", "lesson": "Bài 2", "stem": "Để kiểm tra và khắc phục lỗi đĩa cứng trong Windows, trong cửa sổ Properties của đĩa cứng, ta chọn thẻ nào?", "options": ["General", "Sharing", "Security", "Tools"], "correct": 3}, {"id": "C5", "level": "TH", "lesson": "Bài 9", "stem": "Một tin nhắn báo bạn trúng thưởng nhưng yêu cầu đóng một khoản phí trước thì mới được nhận quà. Dấu hiệu này thuộc dạng lừa đảo nào trong các dạng đã học?", "options": ["Lừa đảo thông báo tin tốt", "Lừa đảo hỗ trợ kĩ thuật", "Lừa đảo thông báo tin xấu", "Lừa đảo qua website giả mạo"], "correct": 0}, {"id": "C6", "level": "TH", "lesson": "Bài 16", "stem": "Nhiệm vụ nào sau đây KHÔNG phải là nhiệm vụ của nhà quản trị cơ sở dữ liệu?", "options": ["Cài đặt và nâng cao các hệ QTCSDL.", "Tạo lập, điều chỉnh CSDL.", "Đảm bảo tài nguyên cho các hoạt động CSDL.", "Thiết kế giao diện trang web."], "correct": 3}, {"id": "C7", "level": "NB", "lesson": "Bài 5", "stem": "Cổng kết nối nào sau đây dùng tín hiệu tương tự để truyền hình ảnh và không truyền âm thanh?", "options": ["HDMI", "USB", "VGA", "Cổng mạng"], "correct": 2}, {"id": "C8", "level": "TH", "lesson": "Bài 15", "stem": "Thư viện trường phân quyền CSDL như sau: An chỉ xem dữ liệu; Bình thêm phiếu mượn mới; Chi sửa, xoá phiếu mượn nhưng không đổi cấu trúc bảng; Dũng có toàn quyền. Ai được phép thay đổi cấu trúc bảng dữ liệu?", "options": ["Bạn An", "Bạn Bình", "Bạn Chi", "Bạn Dũng"], "correct": 3}, {"id": "C9", "level": "TH", "lesson": "Bài 3", "stem": "Phần mềm nào sau đây là phần mềm nguồn mở?", "options": ["Microsoft Word", "Adobe Photoshop", "GIMP", "Acrobat Reader"], "correct": 2}, {"id": "C10", "level": "NB", "lesson": "Bài 11", "stem": "Cơ sở dữ liệu là gì?", "options": ["Một tập hợp dữ liệu có liên quan, lưu trữ có tổ chức trên máy tính.", "Một phần mềm dùng để quản lí tệp tin và thư mục trên máy tính cá nhân.", "Một bảng tính trong Excel dùng để nhập và tính toán số liệu hằng ngày.", "Một thư mục trên máy tính chứa các tệp dữ liệu khác nhau của người dùng."], "correct": 0}, {"id": "C11", "level": "NB", "lesson": "Bài 12", "stem": "Hệ quản trị cơ sở dữ liệu gồm ba nhóm chức năng chính nào?", "options": ["Định nghĩa dữ liệu; cập nhật và truy xuất dữ liệu; bảo mật, an toàn CSDL.", "Soạn thảo văn bản; trình chiếu bài giảng; tính toán và xử lí số liệu học tập.", "Lưu trữ tệp tin; in ấn tài liệu; chia sẻ dữ liệu qua mạng máy tính nội bộ.", "Tạo bảng dữ liệu; vẽ biểu đồ thống kê; gửi thư điện tử cho người dùng."], "correct": 0}, {"id": "C12", "level": "NB", "lesson": "Bài 1", "stem": "Hệ điều hành nào sau đây là hệ điều hành nguồn mở?", "options": ["Windows 11", "macOS", "iOS", "Linux"], "correct": 3}, {"id": "C13", "level": "VD", "lesson": "Bài 4", "stem": "Số 19 trong hệ thập phân được biểu diễn trong hệ nhị phân là số nào?", "options": ["10001", "10011", "10101", "11001"], "correct": 1}, {"id": "C14", "level": "NB", "lesson": "Bài 6", "stem": "Khi chia sẻ tệp tin trên Google Drive, chế độ nào cho phép người nhận chỉnh sửa tệp?", "options": ["Chỉ xem", "Xem và nhận xét", "Chỉnh sửa", "Chỉ tải xuống"], "correct": 2}, {"id": "C15", "level": "NB", "lesson": "Bài 10", "stem": "Việc thêm, xóa và chỉnh sửa dữ liệu trong bài toán quản lí được gọi là gì?", "options": ["Truy xuất dữ liệu", "Khai thác thông tin", "Cập nhật dữ liệu", "Thu thập dữ liệu"], "correct": 2}, {"id": "C16", "level": "NB", "lesson": "Bài 8", "stem": "Trong Gmail, để hiển thị danh sách tất cả thư điện tử quan trọng, ta nhập gì vào ô tìm kiếm?", "options": ["is:starred", "is:important", "label:important", "in:important"], "correct": 1}], "part2": {"type": "practical", "points": 2.0, "text": "Cho CSDL quản lí thư viện trường gồm các bảng:\n• sach(MaSach, TenSach, TacGia, NamXB) — dữ liệu mẫu: ('S001', 'Toán 11', 'Nhóm tác giả', 2023); ('S002', 'Tin học 11', 'Nhóm tác giả', 2023).\n• docgia(MaDG, HoTen, Lop) — dữ liệu mẫu: ('DG01', 'Nguyễn Văn An', '11X3'); ('DG02', 'Trần Thị Bình', '11X5').\n• muon(MaDG, MaSach, NgayMuon) — dữ liệu mẫu: ('DG01', 'S001', '02/12/2026'); ('DG01', 'S002', '03/12/2026'); ('DG02', 'S001', '03/12/2026').\na) (0,75 điểm) Viết câu lệnh SQL tạo bảng muon gồm ba trường: MaDG kiểu CHAR(4), MaSach kiểu CHAR(4), NgayMuon kiểu VARCHAR(10).\nb) (1,25 điểm) Viết câu truy vấn SQL lấy ra MaDG, TenSach và NgayMuon của các lượt mượn của độc giả có mã 'DG01', bằng cách nối bảng muon với bảng sach theo trường MaSach.", "rubric": "Câu a (0,75đ): đúng CREATE TABLE muon (0,25đ); đúng ba trường MaDG, MaSach, NgayMuon (0,25đ); đúng kiểu CHAR(4), CHAR(4), VARCHAR(10) (0,25đ). Câu b (1,25đ): đúng SELECT ba trường MaDG, TenSach, NgayMuon (0,25đ); đúng FROM muon INNER JOIN sach (0,5đ); đúng điều kiện nối ON muon.MaSach = sach.MaSach (0,25đ); đúng WHERE muon.MaDG = 'DG01' (0,25đ). Chấp nhận cách viết tương đương (bỏ tiền tố tên bảng khi trường không trùng tên, dùng JOIN thay INNER JOIN). Đáp án mẫu: a) CREATE TABLE muon (MaDG CHAR(4), MaSach CHAR(4), NgayMuon VARCHAR(10)); b) SELECT muon.MaDG, sach.TenSach, muon.NgayMuon FROM muon INNER JOIN sach ON muon.MaSach = sach.MaSach WHERE muon.MaDG = 'DG01'; Mức độ: Vận dụng. Nguồn: Bên ngoài."}}, "tin11-cuoi-hk1-m2": {"test": "tin11-cuoi-hk1-m2", "title": "Kiểm tra cuối học kì I — Tin học 11 (Mã 2)", "duration_minutes": 45, "part1": [{"id": "C1", "level": "TH", "lesson": "Bài 16", "stem": "Kĩ năng nào sau đây cần thiết đối với nhà quản trị cơ sở dữ liệu khi hệ thống gặp sự cố mất dữ liệu?", "options": ["Thiết kế hình ảnh quảng cáo cho sản phẩm.", "Soạn thảo văn bản hành chính cho cơ quan.", "Sao lưu, phục hồi dữ liệu và xử lí sự cố.", "Lắp ráp phần cứng máy tính cho người dùng."], "correct": 2}, {"id": "C2", "level": "TH", "lesson": "Bài 15", "stem": "Cửa hàng văn phòng phẩm quy định: Nhóm 1 chỉ xem dữ liệu; Nhóm 2 thêm đơn hàng mới, không sửa, xoá đơn đã có; Nhóm 3 sửa, xoá đơn hàng; Nhóm 4 có toàn quyền. Nhân viên bán hàng cần thêm đơn mới nhưng không sửa, xoá đơn cũ thì thuộc nhóm nào?", "options": ["Nhóm 1", "Nhóm 2", "Nhóm 3", "Nhóm 4"], "correct": 1}, {"id": "C3", "level": "TH", "lesson": "Bài 3", "stem": "Một nhóm học sinh tải phần mềm về, xem được mã nguồn, sửa đổi rồi chia sẻ bản đã sửa theo đúng điều kiện giấy phép đi kèm. Cách sử dụng này thể hiện đặc điểm của loại phần mềm nào?", "options": ["Phần mềm thương mại", "Phần mềm dùng thử", "Phần mềm trình chiếu", "Phần mềm nguồn mở"], "correct": 3}, {"id": "C4", "level": "VD", "lesson": "Bài 14", "stem": "Câu lệnh SQL nào tạo bảng lop gồm hai trường MaLop (kiểu CHAR(4)) và TenLop (kiểu VARCHAR(64))?", "options": ["CREATE TABLE lop (MaLop CHAR(4) TenLop VARCHAR(64));", "INSERT INTO lop VALUES ('10A1', 'Lớp 10A1');", "SELECT MaLop, TenLop FROM lop WHERE MaLop = '10A1';", "CREATE TABLE lop (MaLop CHAR(4), TenLop VARCHAR(64));"], "correct": 3}, {"id": "C5", "level": "NB", "lesson": "Bài 6", "stem": "Ưu điểm của việc lưu trữ tệp tin trên Internet so với chỉ lưu trên máy cá nhân là gì?", "options": ["Tệp vẫn mở được mà không cần kết nối Internet.", "Tệp chỉ mở được trên đúng máy đã tải lên.", "Tệp được tự động sao lưu sang ổ cứng máy.", "Truy cập được tệp từ nhiều thiết bị khác nhau."], "correct": 3}, {"id": "C6", "level": "NB", "lesson": "Bài 2", "stem": "Tiện ích Disk Cleanup trong Windows được dùng để làm gì?", "options": ["Xoá tệp tạm và tệp không còn cần thiết trên đĩa.", "Kiểm tra và sửa các lỗi trên bề mặt của đĩa cứng.", "Sắp xếp lại dữ liệu để đĩa truy xuất nhanh hơn.", "Nén các thư mục lớn để tiết kiệm dung lượng đĩa."], "correct": 0}, {"id": "C7", "level": "NB", "lesson": "Bài 5", "stem": "Khi nối máy tính với ti vi bằng cáp HDMI, tín hiệu được truyền gồm những gì?", "options": ["Hình ảnh và âm thanh dạng số.", "Hình ảnh tương tự, không âm thanh.", "Âm thanh tương tự, không hình ảnh.", "Hình ảnh dạng số, không âm thanh."], "correct": 0}, {"id": "C8", "level": "NB", "lesson": "Bài 12", "stem": "Phần mềm nào sau đây là một hệ quản trị cơ sở dữ liệu?", "options": ["Microsoft Word", "Microsoft Excel", "MySQL", "Microsoft PowerPoint"], "correct": 2}, {"id": "C9", "level": "TH", "lesson": "Bài 7", "stem": "Để tìm đúng cụm từ “kiểm tra cuối học kì” theo đúng thứ tự các từ, cách viết từ khoá nào sau đây là phù hợp?", "options": ["kiểm tra cuối học kì", "\"kiểm tra cuối học kì\"", "kiểm tra + cuối + học kì", "kiểm tra OR cuối học kì"], "correct": 1}, {"id": "C10", "level": "NB", "lesson": "Bài 11", "stem": "Trong cơ sở dữ liệu, tính không dư thừa được hiểu là gì?", "options": ["Dữ liệu được lưu trữ theo một cấu trúc xác định.", "Dữ liệu không bị trùng lặp không cần thiết.", "Dữ liệu được bảo vệ khỏi truy cập trái phép.", "Dữ liệu đúng đắn và nhất quán với nhau."], "correct": 1}, {"id": "C11", "level": "TH", "lesson": "Bài 9", "stem": "Tin nhắn mạo danh ngân hàng yêu cầu bấm vào liên kết và nhập mật khẩu cùng mã OTP là dạng lừa đảo nào?", "options": ["Lừa đảo giả mạo (phishing)", "Phần mềm độc hại tống tiền", "Tấn công từ chối dịch vụ", "Nghe lén trên mạng không dây"], "correct": 0}, {"id": "C12", "level": "NB", "lesson": "Bài 10", "stem": "Việc tìm và lấy ra dữ liệu đã lưu trữ theo một yêu cầu cụ thể được gọi là gì?", "options": ["Cập nhật dữ liệu", "Khai thác thông tin", "Thu thập dữ liệu", "Truy xuất dữ liệu"], "correct": 3}, {"id": "C13", "level": "NB", "lesson": "Bài 8", "stem": "Trong Gmail, nhãn (label) được dùng chủ yếu để làm gì?", "options": ["Chặn thư từ một địa chỉ gửi nhất định.", "Tự động xoá thư sau một thời gian ngắn.", "Phân loại và sắp xếp thư theo chủ đề.", "Gửi cùng một thư tới nhiều người nhận."], "correct": 2}, {"id": "C14", "level": "NB", "lesson": "Bài 1", "stem": "Hai hệ điều hành phổ biến cho thiết bị di động là hai hệ điều hành nào?", "options": ["Windows và macOS", "Android và iOS", "Linux và Windows", "macOS và Android"], "correct": 1}, {"id": "C15", "level": "VD", "lesson": "Bài 4", "stem": "Số nhị phân 101101 tương ứng với số nào trong hệ thập phân?", "options": ["43", "44", "45", "46"], "correct": 2}, {"id": "C16", "level": "VD", "lesson": "Bài 13", "stem": "Bảng donhang của cửa hàng văn phòng phẩm có các bản ghi: (DH01, An, Bút bi, 10); (DH02, An, Vở kẻ, 10); (DH03, Bình, Bút bi, 5). Trường nào xác định duy nhất mỗi bản ghi để làm khoá chính?", "options": ["Trường MaDon", "Trường Khach", "Trường SanPham", "Trường SoLuong"], "correct": 0}], "part2": {"type": "practical", "points": 2.0, "text": "Cho CSDL của một cửa hàng văn phòng phẩm gồm các bảng:\n• sanpham(MaSP, TenSP, Gia) — dữ liệu mẫu: ('SP01', 'Bút bi', 5000); ('SP02', 'Vở kẻ ngang', 12000).\n• khachhang(MaKH, HoTen) — dữ liệu mẫu: ('KH01', 'Nguyễn Văn An'); ('KH02', 'Trần Thị Bình').\n• donhang(MaDon, MaSP, SoLuong) — dữ liệu mẫu: ('DH01', 'SP01', 20); ('DH02', 'SP02', 5); ('DH03', 'SP01', 12).\na) (0,75 điểm) Viết câu lệnh SQL tạo bảng donhang gồm ba trường: MaDon kiểu CHAR(4), MaSP kiểu CHAR(4), SoLuong kiểu INT.\nb) (1,25 điểm) Viết câu truy vấn SQL lấy ra MaDon, TenSP và SoLuong của các đơn hàng có SoLuong từ 10 trở lên, bằng cách nối bảng donhang với bảng sanpham theo trường MaSP.", "rubric": "Câu a (0,75đ): đúng CREATE TABLE donhang (0,25đ); đúng ba trường MaDon, MaSP, SoLuong (0,25đ); đúng kiểu CHAR(4), CHAR(4), INT (0,25đ). Câu b (1,25đ): đúng SELECT ba trường MaDon, TenSP, SoLuong (0,25đ); đúng FROM donhang INNER JOIN sanpham (0,5đ); đúng điều kiện nối ON donhang.MaSP = sanpham.MaSP (0,25đ); đúng WHERE donhang.SoLuong >= 10 (0,25đ). Chấp nhận cách viết tương đương (bỏ tiền tố tên bảng khi trường không trùng tên, dùng JOIN thay INNER JOIN). Đáp án mẫu: a) CREATE TABLE donhang (MaDon CHAR(4), MaSP CHAR(4), SoLuong INT); b) SELECT donhang.MaDon, sanpham.TenSP, donhang.SoLuong FROM donhang INNER JOIN sanpham ON donhang.MaSP = sanpham.MaSP WHERE donhang.SoLuong >= 10; Mức độ: Vận dụng. Nguồn: Bên ngoài."}}, "tin11-cuoi-hk1-m3": {"test": "tin11-cuoi-hk1-m3", "title": "Kiểm tra cuối học kì I — Tin học 11 (Mã 3)", "duration_minutes": 45, "part1": [{"id": "C1", "level": "NB", "lesson": "Bài 1", "stem": "Phát biểu nào sau đây đúng về hệ điều hành?", "options": ["Là phần mềm ứng dụng dùng để soạn thảo văn bản.", "Là thiết bị phần cứng được gắn trong thân máy tính.", "Là phần mềm hệ thống điều phối hoạt động máy tính.", "Là chương trình chỉ dùng để duyệt web trên Internet."], "correct": 2}, {"id": "C2", "level": "VD", "lesson": "Bài 4", "stem": "Một bộ đếm điện tử hiển thị số 25 trong hệ thập phân. Số này được biểu diễn trong hệ nhị phân là số nào?", "options": ["10101", "11010", "10011", "11001"], "correct": 3}, {"id": "C3", "level": "TH", "lesson": "Bài 7", "stem": "Để tìm đúng cụm từ “kiểm tra cuối học kì” với nguyên thứ tự các từ trên máy tìm kiếm, cách gõ từ khóa nào phù hợp?", "options": ["kiểm tra cuối học kì filetype:pdf", "'kiểm tra cuối học kì'", "\"kiểm tra cuối học kì\"", "kiểm tra + cuối + học + kì"], "correct": 2}, {"id": "C4", "level": "VD", "lesson": "Bài 14", "stem": "Câu lệnh SQL nào tạo bảng monhoc gồm hai trường Mamh (kiểu CHAR(4)) và Tenmh (kiểu VARCHAR(64))?", "options": ["CREATE TABLE monhoc (Mamh VARCHAR(64), Tenmh CHAR(4));", "INSERT INTO monhoc VALUES ('TIN1', 'Tin học 11');", "CREATE TABLE monhoc (Mamh CHAR(4), Tenmh VARCHAR(64));", "SELECT Mamh, Tenmh FROM monhoc WHERE Tenmh = 'Tin học';"], "correct": 2}, {"id": "C5", "level": "NB", "lesson": "Bài 6", "stem": "Dịch vụ nào sau đây là ổ đĩa trực tuyến dùng để lưu trữ và chia sẻ tệp tin trên Internet?", "options": ["Microsoft Word", "Google Chrome", "Adobe Photoshop", "Google Drive"], "correct": 3}, {"id": "C6", "level": "NB", "lesson": "Bài 11", "stem": "Yêu cầu nào sau đây thuộc các thuộc tính cơ bản của cơ sở dữ liệu?", "options": ["Tính nhất quán của dữ liệu lưu trữ", "Tính trang trí của giao diện người dùng", "Tốc độ in ấn của máy in văn phòng", "Dung lượng pin của thiết bị di động"], "correct": 0}, {"id": "C7", "level": "NB", "lesson": "Bài 12", "stem": "Phần mềm nào sau đây là hệ quản trị cơ sở dữ liệu?", "options": ["Microsoft PowerPoint", "MySQL Server", "Google Chrome", "Adobe Photoshop"], "correct": 1}, {"id": "C8", "level": "TH", "lesson": "Bài 9", "stem": "Dấu hiệu nào sau đây thường gặp ở tin nhắn lừa đảo trên không gian số?", "options": ["Gửi từ địa chỉ quen thuộc của nhà trường", "Nội dung thông báo lịch học của lớp", "Lời mời tham gia câu lạc bộ của trường", "Yêu cầu chuyển tiền gấp, giữ bí mật"], "correct": 3}, {"id": "C9", "level": "TH", "lesson": "Bài 15", "stem": "Lịch trực lớp được phân quyền như sau: An chỉ xem lịch; Bình thêm lịch trực mới, không sửa, xoá lịch đã có; Chi sửa, xoá lịch trực; Dũng có toàn quyền. Bình muốn xoá một lịch trực đã nhập sai. Kết luận nào đúng?", "options": ["Bình được xoá lịch trực đã nhập sai.", "Bình không được xoá lịch trực đó.", "Bình được đổi cấu trúc bảng lịch.", "Bình có toàn quyền với dữ liệu."], "correct": 1}, {"id": "C10", "level": "TH", "lesson": "Bài 3", "stem": "Một trường học chọn dùng phần mềm mà mã nguồn được công bố để cộng đồng có thể xem, sửa đổi và phát triển tiếp theo giấy phép. Phần mềm đó thuộc loại nào?", "options": ["Phần mềm thương mại đóng mã nguồn", "Phần mềm nguồn mở theo giấy phép", "Phần mềm hệ thống điều khiển thiết bị", "Phần mềm tiện ích quản lí tệp tin"], "correct": 1}, {"id": "C11", "level": "NB", "lesson": "Bài 8", "stem": "Trong Gmail, công cụ nào giúp phân loại thư điện tử theo chủ đề như Học tập, Gia đình để dễ tìm lại sau này?", "options": ["Bộ lọc thư rác (Spam)", "Nhãn thư (Labels)", "Thư đã gửi (Sent)", "Thùng rác (Trash)"], "correct": 1}, {"id": "C12", "level": "NB", "lesson": "Bài 10", "stem": "Thao tác tìm kiếm, sắp xếp và lọc dữ liệu đã lưu để lấy ra các bản ghi thỏa mãn điều kiện cho trước được gọi là gì?", "options": ["Cập nhật dữ liệu", "Khai thác thông tin", "Truy xuất dữ liệu", "Thu thập dữ liệu"], "correct": 2}, {"id": "C13", "level": "NB", "lesson": "Bài 5", "stem": "Khi nối máy tính với máy chiếu để truyền cả hình ảnh và âm thanh qua một cáp kết nối, nên dùng cổng nào?", "options": ["Cổng HDMI", "Cổng VGA", "Cổng COM", "Cổng mạng"], "correct": 0}, {"id": "C14", "level": "TH", "lesson": "Bài 16", "stem": "Công việc nào sau đây thuộc trách nhiệm chính của nhà quản trị cơ sở dữ liệu?", "options": ["Soạn thảo văn bản hành chính cho cơ quan", "Thiết kế bài trình chiếu giới thiệu sản phẩm", "Lập kế hoạch giảng dạy cho lớp học phổ thông", "Sao lưu, phục hồi và bảo mật dữ liệu CSDL"], "correct": 3}, {"id": "C15", "level": "VD", "lesson": "Bài 13", "stem": "Bảng phancong lịch trực của lớp có các bản ghi: (PC01, An, Sáng, Thứ 2); (PC02, Bình, Sáng, Thứ 2); (PC03, An, Chiều, Thứ 3). Trường nào xác định duy nhất mỗi bản ghi để làm khoá chính?", "options": ["Trường MaPC", "Trường HoTen", "Trường Buoi", "Trường Thu"], "correct": 0}, {"id": "C16", "level": "NB", "lesson": "Bài 2", "stem": "Tiện ích nào trong Windows giúp sắp xếp lại các tệp bị phân mảnh trên đĩa cứng để tăng hiệu suất sử dụng đĩa?", "options": ["Chống phân mảnh đĩa (Defragment)", "Dọn dẹp đĩa (Disk Cleanup)", "Quản lí tác vụ (Task Manager)", "Bảng điều khiển (Control Panel)"], "correct": 0}], "part2": {"type": "practical", "points": 2.0, "text": "Cho CSDL quản lí lịch trực của một lớp gồm các bảng:\n• hocsinh(MaHS, HoTen, Lop) — dữ liệu mẫu: ('HS01', 'Nguyễn Văn An', '11X3'); ('HS02', 'Trần Thị Bình', '11X3').\n• catruc(MaCa, Buoi, Thu) — dữ liệu mẫu: ('C01', 'Sáng', 'Thứ 2'); ('C02', 'Chiều', 'Thứ 3').\n• phancong(MaPC, MaHS, MaCa) — dữ liệu mẫu: ('PC01', 'HS01', 'C01'); ('PC02', 'HS02', 'C02'); ('PC03', 'HS01', 'C02').\na) (0,75 điểm) Viết câu lệnh SQL tạo bảng phancong gồm ba trường: MaPC kiểu CHAR(4), MaHS kiểu CHAR(4), MaCa kiểu CHAR(3).\nb) (1,25 điểm) Viết câu truy vấn SQL lấy ra MaPC, HoTen và MaCa của các phân công thuộc ca trực có mã 'C02', bằng cách nối bảng phancong với bảng hocsinh theo trường MaHS.", "rubric": "Câu a (0,75đ): đúng CREATE TABLE phancong (0,25đ); đúng ba trường MaPC, MaHS, MaCa (0,25đ); đúng kiểu CHAR(4), CHAR(4), CHAR(3) (0,25đ). Câu b (1,25đ): đúng SELECT ba trường MaPC, HoTen, MaCa (0,25đ); đúng FROM phancong INNER JOIN hocsinh (0,5đ); đúng điều kiện nối ON phancong.MaHS = hocsinh.MaHS (0,25đ); đúng WHERE phancong.MaCa = 'C02' (0,25đ). Chấp nhận cách viết tương đương (bỏ tiền tố tên bảng khi trường không trùng tên, dùng JOIN thay INNER JOIN). Đáp án mẫu: a) CREATE TABLE phancong (MaPC CHAR(4), MaHS CHAR(4), MaCa CHAR(3)); b) SELECT phancong.MaPC, hocsinh.HoTen, phancong.MaCa FROM phancong INNER JOIN hocsinh ON phancong.MaHS = hocsinh.MaHS WHERE phancong.MaCa = 'C02'; Mức độ: Vận dụng. Nguồn: Bên ngoài."}}, "tin11-cuoi-hk1-m4": {"test": "tin11-cuoi-hk1-m4", "title": "Kiểm tra cuối học kì I — Tin học 11 (Mã 4)", "duration_minutes": 45, "part1": [{"id": "C1", "level": "TH", "lesson": "Bài 9", "stem": "Dấu hiệu nào sau đây thường gặp ở thư lừa đảo trên không gian số?", "options": ["Gửi từ địa chỉ quen thuộc của nhà trường, lớp học", "Nội dung thông báo lịch học, lịch kiểm tra của lớp", "Địa chỉ người gửi rõ ràng, đúng tên miền cơ quan", "Yêu cầu cung cấp mật khẩu hoặc chuyển tiền gấp"], "correct": 3}, {"id": "C2", "level": "NB", "lesson": "Bài 2", "stem": "Tiện ích Disk Cleanup trong Windows dùng để làm gì?", "options": ["Sao lưu toàn bộ dữ liệu sang ổ đĩa ngoài", "Nén các tệp tin lớn để gửi qua thư điện tử", "Quét và diệt virus trong các tệp trên máy tính", "Xoá tệp tạm, giải phóng dung lượng đĩa"], "correct": 3}, {"id": "C3", "level": "VD", "lesson": "Bài 14", "stem": "Câu lệnh SQL nào tạo bảng giaovien gồm hai trường MaGV (kiểu CHAR(4)) và TenGV (kiểu VARCHAR(64))?", "options": ["CREATE TABLE giaovien (MaGV CHAR(4), TenGV VARCHAR(64));", "CREATE giaovien TABLE (MaGV CHAR(4), TenGV VARCHAR(64));", "CREATE TABLE giaovien (MaGV, TenGV VARCHAR(64), CHAR(4));", "INSERT TABLE giaovien (MaGV CHAR(4), TenGV VARCHAR(64));"], "correct": 0}, {"id": "C4", "level": "NB", "lesson": "Bài 12", "stem": "Trường học cần phần mềm để tạo, cập nhật và truy xuất cơ sở dữ liệu học sinh. Phần mềm nào sau đây đảm nhiệm đúng vai trò hệ quản trị cơ sở dữ liệu?", "options": ["Microsoft Word", "Google Chrome", "MySQL", "Adobe Photoshop"], "correct": 2}, {"id": "C5", "level": "TH", "lesson": "Bài 7", "stem": "Để tìm kiếm trên Internet đúng cụm từ “kiểm tra cuối học kì”, em nên làm gì?", "options": ["Đặt dấu sao (*) ở hai đầu cụm từ cần tìm kiếm", "Đặt cụm từ cần tìm trong cặp dấu ngoặc kép", "Thêm dấu trừ (-) ở trước cụm từ cần tìm kiếm", "Viết hoa toàn bộ các chữ trong cụm từ tìm kiếm"], "correct": 1}, {"id": "C6", "level": "NB", "lesson": "Bài 10", "stem": "Trong bài toán quản lí, việc tìm kiếm và lấy ra dữ liệu theo yêu cầu được gọi là gì?", "options": ["Truy xuất dữ liệu", "Khai thác thông tin", "Cập nhật dữ liệu", "Thu thập dữ liệu"], "correct": 0}, {"id": "C7", "level": "VD", "lesson": "Bài 4", "stem": "Số 27 trong hệ thập phân được biểu diễn trong hệ nhị phân là số nào?", "options": ["11001", "10111", "11011", "11101"], "correct": 2}, {"id": "C8", "level": "NB", "lesson": "Bài 8", "stem": "Trong Gmail, nhãn (Label) được dùng để làm gì?", "options": ["Chặn thư từ một địa chỉ người gửi nhất định", "Gửi thư cùng lúc đến nhiều người nhận khác", "Sắp xếp, phân loại thư trong hộp thư đến", "Xoá vĩnh viễn các thư đã đọc trong hộp thư"], "correct": 2}, {"id": "C9", "level": "VD", "lesson": "Bài 13", "stem": "Bảng muonthietbi của phòng máy có các bản ghi: (M01, GV01, Máy chiếu, P101); (M02, GV01, Loa, P101); (M03, GV02, Máy chiếu, P102). Trường nào xác định duy nhất mỗi bản ghi để làm khoá chính?", "options": ["Trường MaGV", "Trường TenTB", "Trường Phong", "Trường MaMuon"], "correct": 3}, {"id": "C10", "level": "NB", "lesson": "Bài 6", "stem": "Ưu điểm nổi bật của lưu trữ trực tuyến (lưu trữ đám mây) là gì?", "options": ["Truy cập dữ liệu từ nhiều thiết bị có Internet", "Sử dụng dữ liệu mà không cần kết nối Internet", "Lưu trữ dữ liệu chỉ trên một máy tính cố định", "Chia sẻ dữ liệu chỉ qua thiết bị lưu trữ ngoài"], "correct": 0}, {"id": "C11", "level": "TH", "lesson": "Bài 3", "stem": "Một trường học muốn dùng phần mềm miễn phí, được xem và sửa đổi mã nguồn để phù hợp với nhu cầu sử dụng. Trường nên chọn loại phần mềm nào?", "options": ["Phần mềm nguồn mở", "Phần mềm thương mại", "Phần mềm dùng thử", "Phần mềm trả phí"], "correct": 0}, {"id": "C12", "level": "NB", "lesson": "Bài 11", "stem": "Ví dụ nào sau đây là một cơ sở dữ liệu?", "options": ["Một bài văn dài được soạn thảo và lưu trên máy tính", "Dữ liệu học sinh: mã, họ tên, lớp, lưu có tổ chức", "Một bức ảnh chụp phong cảnh đẹp được lưu trên máy", "Một bản nhạc hay được tải về và lưu trên máy tính"], "correct": 1}, {"id": "C13", "level": "NB", "lesson": "Bài 1", "stem": "Hệ điều hành có vai trò chính nào sau đây?", "options": ["Soạn thảo và trình bày các văn bản trên máy tính", "Quản lí phần cứng và phần mềm của máy tính", "Thiết kế và chỉnh sửa hình ảnh, video trên máy", "Truy cập và tìm kiếm thông tin trên Internet"], "correct": 1}, {"id": "C14", "level": "TH", "lesson": "Bài 15", "stem": "Phòng máy phân quyền CSDL thiết bị như sau: An chỉ xem dữ liệu; Bình thêm phiếu mượn mới, không sửa, xoá phiếu đã có; Chi sửa, xoá phiếu mượn; Dũng có toàn quyền. Ai được thêm phiếu mượn mới nhưng không được xoá phiếu cũ?", "options": ["Bạn An", "Bạn Bình", "Bạn Chi", "Bạn Dũng"], "correct": 1}, {"id": "C15", "level": "NB", "lesson": "Bài 5", "stem": "Cổng kết nối nào thường dùng để nối máy tính với màn hình, truyền cả hình ảnh và âm thanh dạng số?", "options": ["Cổng VGA", "Cổng mạng LAN", "Cổng âm thanh", "Cổng HDMI"], "correct": 3}, {"id": "C16", "level": "TH", "lesson": "Bài 16", "stem": "Mục đích chính của quản trị cơ sở dữ liệu là gì?", "options": ["Thiết kế giao diện và quảng bá trang web của tổ chức", "Soạn thảo văn bản, trình chiếu và tính toán số liệu", "Đảm bảo việc sử dụng CSDL thông suốt và hiệu quả", "Lắp đặt phần cứng và nối mạng cho các phòng máy tính"], "correct": 2}], "part2": {"type": "practical", "points": 2.0, "text": "Cho CSDL quản lí mượn thiết bị phòng máy gồm các bảng:\n• thietbi(MaTB, TenTB, Phong) — dữ liệu mẫu: ('TB01', 'Máy chiếu', 'P101'); ('TB02', 'Loa', 'P101').\n• giaovien(MaGV, HoTen) — dữ liệu mẫu: ('GV01', 'Nguyễn Văn An'); ('GV02', 'Trần Thị Bình').\n• muonthietbi(MaMuon, MaGV, MaTB) — dữ liệu mẫu: ('M01', 'GV01', 'TB01'); ('M02', 'GV01', 'TB02'); ('M03', 'GV02', 'TB01').\na) (0,75 điểm) Viết câu lệnh SQL tạo bảng muonthietbi gồm ba trường: MaMuon kiểu CHAR(3), MaGV kiểu CHAR(4), MaTB kiểu CHAR(4).\nb) (1,25 điểm) Viết câu truy vấn SQL lấy ra MaMuon, TenTB và Phong của các lượt mượn của giáo viên có mã 'GV01', bằng cách nối bảng muonthietbi với bảng thietbi theo trường MaTB.", "rubric": "Câu a (0,75đ): đúng CREATE TABLE muonthietbi (0,25đ); đúng ba trường MaMuon, MaGV, MaTB (0,25đ); đúng kiểu CHAR(3), CHAR(4), CHAR(4) (0,25đ). Câu b (1,25đ): đúng SELECT ba trường MaMuon, TenTB, Phong (0,25đ); đúng FROM muonthietbi INNER JOIN thietbi (0,5đ); đúng điều kiện nối ON muonthietbi.MaTB = thietbi.MaTB (0,25đ); đúng WHERE muonthietbi.MaGV = 'GV01' (0,25đ). Chấp nhận cách viết tương đương (bỏ tiền tố tên bảng khi trường không trùng tên, dùng JOIN thay INNER JOIN). Đáp án mẫu: a) CREATE TABLE muonthietbi (MaMuon CHAR(3), MaGV CHAR(4), MaTB CHAR(4)); b) SELECT muonthietbi.MaMuon, thietbi.TenTB, thietbi.Phong FROM muonthietbi INNER JOIN thietbi ON muonthietbi.MaTB = thietbi.MaTB WHERE muonthietbi.MaGV = 'GV01'; Mức độ: Vận dụng. Nguồn: Bên ngoài."}}};
+function tronMangGH(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hienHopThoai(msg,coHuy){
+  return new Promise(function(resolve){
+    var ov=$('modalOverlay');$('modalText').textContent=msg;
+    $('modalCancel').style.display=coHuy?'':'none';
+    $('modalOk').textContent=coHuy?'Đồng ý nộp bài':'Đã hiểu';
+    ov.classList.remove('hidden');
+    $('modalOk').onclick=function(){ov.classList.add('hidden');resolve(true);};
+    $('modalCancel').onclick=function(){ov.classList.add('hidden');resolve(false);};
+    $('modalOk').focus();
+  });
+}
+function goiServer(tenHam){
+  var args=Array.prototype.slice.call(arguments,1);
+  if(tenHam==='getQuestions'){
+    var testId=args[0],data=BANK[testId];
+    if(!data) return Promise.reject(new Error('Mã đề không hợp lệ.'));
+    var order=tronMangGH(data.part1.map(function(q,i){return i;}));
+    state.keyMcq=[];var mcq=order.map(function(orig,pos){
+      var q=data.part1[orig];var perm=tronMangGH(q.options.map(function(o,i){return i;}));
+      state.keyMcq.push({orig:orig,optPerm:perm});
+      return {pos:pos,id:q.id,stem:q.stem,options:perm.map(function(oi){return q.options[oi];})};
+    });
+    var ds=[];state.keyDs=[];
+    if(Array.isArray(data.part2)){
+      var dorder=tronMangGH(data.part2.map(function(q,i){return i;}));
+      ds=dorder.map(function(orig,pos){var dq=data.part2[orig];state.keyDs.push({orig:orig});
+        return {pos:pos,id:dq.id,context:dq.context,statements:dq.statements.map(function(st){return{label:st.label,text:st.text};})};});
+    }
+    return Promise.resolve({attemptId:'GH'+Date.now(),durationSeconds:2700,testId:testId,mcq:mcq,ds:ds,
+      practical:(data.part2&&data.part2.text)?data.part2.text:null});
+  }
+  if(tenHam==='submitExam'){
+    var answers=args[1]||{},violations=args[2]||0,practicalText=args[3]||'';
+    var mcqGoc={};(state.keyMcq||[]).forEach(function(m,pos){
+      var v=(answers.mcq||{})[String(pos)];if(v!==undefined&&v!==null&&v!=='')mcqGoc[m.orig]=m.optPerm[Number(v)];});
+    var dsGoc={};(state.keyDs||[]).forEach(function(d,pos){
+      var v=(answers.ds||{})[String(pos)];if(v)dsGoc[d.orig]=v;});
+    var payload={token:TOKEN_GH,source:'github',testId:state.testId,hoTen:state.hoTen,lop:state.lop,
+      violations:violations,mcq:mcqGoc,ds:dsGoc,practicalText:String(practicalText||'').slice(0,5000)};
+    try{localStorage.setItem('pendingSubmit_'+state.testId,JSON.stringify(payload));}catch(e){}
+    return fetch(ENDPOINT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(payload)}).then(function(){
+        try{localStorage.removeItem('pendingSubmit_'+state.testId);}catch(e){}
+        return {submitted:true,violations:violations,status:violations>=3?'VI PHẠM':'Bình thường'};
+      });
+  }
+  return Promise.reject(new Error('Hàm không hỗ trợ trên trang GitHub.'));
+}
+
+function layDeDangChon() {
+  var radios = document.getElementsByName('test');
+  for (var i = 0; i < radios.length; i++) { if (radios[i].checked) return radios[i].value; }
+  return 'tin11-cuoi-hk1-m1';
+}
+
+function capNhatLop() {
+  var testId = layDeDangChon();
+  var sel = $('lop');
+  sel.innerHTML = '';
+  var ds = LOP_THEO_DE[testId];
+  for (var i = 0; i < ds.length; i++) {
+    var opt = document.createElement('option');
+    opt.value = ds[i]; opt.textContent = ds[i];
+    sel.appendChild(opt);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  capNhatLop();
+  var radios = document.getElementsByName('test');
+  for (var i = 0; i < radios.length; i++) { radios[i].addEventListener('change', capNhatLop); }
+  $('examArea').addEventListener('change', capNhatTienDo);
+  $('examArea').addEventListener('input', capNhatTienDo);
+});
+
+/* ---------------- Bắt đầu làm bài ---------------- */
+
+function batDauLamBai() {
+  var hoTen = $('hoTen').value.replace(/\s+/g, ' ').trim();
+  var testId = layDeDangChon();
+  var lop = $('lop').value;
+  var errBox = $('startError');
+  errBox.classList.add('hidden');
+  if (!hoTen) { errBox.textContent = 'Vui lòng nhập họ tên.'; errBox.classList.remove('hidden'); return; }
+  vaoToanManHinh();
+  var btn = $('btnStart');
+  btn.disabled = true; btn.textContent = 'Đang tải đề...';
+  goiServer('getQuestions', testId, hoTen, lop).then(function (res) {
+    state.testId = testId; state.hoTen = hoTen; state.lop = lop;
+    state.attemptId = res.attemptId;
+    state.durationSeconds = res.durationSeconds || 2700;
+    state.remaining = state.durationSeconds;
+    state.mcq = res.mcq || [];
+    state.ds = res.ds || [];
+    state.practical = res.practical || null;
+    state.totalQuestions = state.mcq.length + state.ds.length + (state.practical ? 1 : 0);
+    state.violations = 0; state.submitted = false;
+    hienManHinhThi();
+  }).catch(function (err) {
+    errBox.textContent = err.message;
+    errBox.classList.remove('hidden');
+    btn.disabled = false; btn.textContent = 'Bắt đầu làm bài';
+  });
+}
+
+function hienManHinhThi() {
+  $('screen-start').classList.add('hidden');
+  $('screen-exam').classList.remove('hidden');
+  $('examInfo').textContent = state.hoTen + ' — Lớp ' + state.lop + ' — ' +
+    ('Tin 11 — ' + tenMaDe(state.testId));
+  veCauHoi();
+  capNhatTienDo();
+  batChongGianLan();
+  batDongHo();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- Vẽ câu hỏi ---------------- */
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function veCauHoi() {
+  var html = '';
+  var nav = '';
+  var so = 0;
+
+  for (var i = 0; i < state.mcq.length; i++) {
+    so++;
+    var q = state.mcq[i];
+    nav += '<button type="button" data-q="mcq-' + i + '" onclick="nhayDenCau(\'q-mcq-' + i + '\', this)">' + so + '</button>';
+    html += '<div class="q" id="q-mcq-' + i + '">';
+    html += '<div class="q-head">Câu ' + so + ' (trắc nghiệm)</div>';
+    html += '<div class="stem">' + esc(q.stem) + '</div>';
+    for (var o = 0; o < q.options.length; o++) {
+      html += '<label class="opt"><input type="radio" name="mcq-' + i + '" value="' + o + '">' +
+        '<b>' + LETTERS[o] + '.</b> ' + esc(q.options[o]) + '</label>';
+    }
+    html += '</div>';
+  }
+
+  for (var j = 0; j < state.ds.length; j++) {
+    so++;
+    var dq = state.ds[j];
+    nav += '<button type="button" data-q="ds-' + j + '" onclick="nhayDenCau(\'q-ds-' + j + '\', this)">' + so + '</button>';
+    html += '<div class="q" id="q-ds-' + j + '">';
+    html += '<div class="q-head">Câu ' + so + ' (Đúng / Sai)</div>';
+    html += '<div class="ctx">' + esc(dq.context) + '</div>';
+    for (var s = 0; s < dq.statements.length; s++) {
+      var st = dq.statements[s];
+      html += '<div class="ds-row"><div class="st-text"><b>' + esc(st.label) + '.</b> ' + esc(st.text) + '</div>' +
+        '<div class="st-choice">' +
+        '<label><input type="radio" name="ds-' + j + '-' + st.label + '" value="true">Đúng</label>' +
+        '<label><input type="radio" name="ds-' + j + '-' + st.label + '" value="false">Sai</label>' +
+        '</div></div>';
+    }
+    html += '</div>';
+  }
+
+  if (state.practical) {
+    so++;
+    nav += '<button type="button" data-q="practical" onclick="nhayDenCau(\'q-practical\', this)">TH</button>';
+    html += '<div class="q" id="q-practical">';
+    html += '<div class="q-head">Bài thực hành SQL (2,0 điểm — giáo viên chấm sau)</div>';
+    html += '<div class="ctx">' + esc(state.practical).replace(/\n/g, '<br>') + '</div>';
+    html += '<label class="lbl" for="practicalText">Bài làm của em (viết các câu lệnh SQL vào ô dưới đây):</label>';
+    html += '<textarea class="practical" id="practicalText" placeholder="Ví dụ: CREATE TABLE casi (...);"></textarea>';
+    html += '</div>';
+  }
+
+  $('examArea').innerHTML = html;
+  $('navButtons').innerHTML = nav;
+}
+
+function nhayDenCau(id, btn) {
+  var el = $(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  var btns = $('navButtons').getElementsByTagName('button');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('current');
+  if (btn) btn.classList.add('current');
+}
+
+/* ---------------- Tiến độ ---------------- */
+
+function demDaLam() {
+  var done = 0;
+  for (var i = 0; i < state.mcq.length; i++) {
+    if (document.querySelector('input[name="mcq-' + i + '"]:checked')) done++;
+  }
+  for (var j = 0; j < state.ds.length; j++) {
+    var dq = state.ds[j];
+    var du = true;
+    for (var s = 0; s < dq.statements.length; s++) {
+      if (!document.querySelector('input[name="ds-' + j + '-' + dq.statements[s].label + '"]:checked')) { du = false; break; }
+    }
+    if (du) done++;
+  }
+  if (state.practical) {
+    var t = $('practicalText');
+    if (t && t.value.trim()) done++;
+  }
+  return done;
+}
+
+function capNhatTienDo() {
+  if (!state.examActive && state.totalQuestions === 0) return;
+  var done = demDaLam();
+  $('progress').textContent = 'Đã làm ' + done + '/' + state.totalQuestions + ' câu';
+  for (var i = 0; i < state.mcq.length; i++) {
+    var b = document.querySelector('#navButtons button[data-q="mcq-' + i + '"]');
+    if (b) b.classList.toggle('done', !!document.querySelector('input[name="mcq-' + i + '"]:checked'));
+  }
+  for (var j = 0; j < state.ds.length; j++) {
+    var dq = state.ds[j];
+    var du = true;
+    for (var s = 0; s < dq.statements.length; s++) {
+      if (!document.querySelector('input[name="ds-' + j + '-' + dq.statements[s].label + '"]:checked')) { du = false; break; }
+    }
+    var b2 = document.querySelector('#navButtons button[data-q="ds-' + j + '"]');
+    if (b2) b2.classList.toggle('done', du);
+  }
+  if (state.practical) {
+    var t = $('practicalText');
+    var b3 = document.querySelector('#navButtons button[data-q="practical"]');
+    if (b3) b3.classList.toggle('done', !!(t && t.value.trim()));
+  }
+}
+
+/* ---------------- Đồng hồ ---------------- */
+
+function dinhDangThoiGian(giay) {
+  var m = Math.floor(giay / 60);
+  var s = giay % 60;
+  return (m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s);
+}
+
+function batDongHo() {
+  var timerEl = $('timer');
+  timerEl.textContent = dinhDangThoiGian(state.remaining);
+  state.timerId = setInterval(function () {
+    if (state.submitted) { clearInterval(state.timerId); return; }
+    state.remaining--;
+    timerEl.textContent = dinhDangThoiGian(Math.max(0, state.remaining));
+    if (state.remaining <= 300) timerEl.classList.add('low');
+    if (state.remaining <= 0) {
+      clearInterval(state.timerId);
+      hienCanhBao('Hết thời gian làm bài. Hệ thống đang tự nộp bài...');
+      nopBai(false);
+    }
+  }, 1000);
+}
+
+/* ---------------- Toàn màn hình ---------------- */
+
+function laCheDoToanManHinh() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+}
+
+function vaoToanManHinh() {
+  var el = document.documentElement;
+  try {
+    var p = null;
+    if (el.requestFullscreen) p = el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) p = el.webkitRequestFullscreen();
+    else if (el.msRequestFullscreen) p = el.msRequestFullscreen();
+    if (p && p.catch) p.catch(function () { /* trình duyệt không cho — vẫn làm bài bình thường */ });
+  } catch (e) { /* trình duyệt không cho — vẫn làm bài bình thường */ }
+}
+
+function thoatToanManHinh() {
+  try {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    else if (document.msExitFullscreen) document.msExitFullscreen();
+  } catch (e) { /* bỏ qua */ }
+}
+
+/* ---------------- Chống gian lận ---------------- */
+
+function batChongGianLan() {
+  state.examActive = true;
+  history.pushState({ exam: true }, '');
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) ghiNhanViPham('chuyển tab hoặc thu nhỏ cửa sổ');
+  });
+  window.addEventListener('blur', function () {
+    ghiNhanViPham('rời khỏi cửa sổ làm bài');
+  });
+  document.addEventListener('fullscreenchange', function () {
+    if (!laCheDoToanManHinh()) ghiNhanViPham('thoát chế độ toàn màn hình');
+  });
+  document.addEventListener('webkitfullscreenchange', function () {
+    if (!laCheDoToanManHinh()) ghiNhanViPham('thoát chế độ toàn màn hình');
+  });
+  // Bấm chuột vào vùng làm bài mà chưa ở toàn màn hình thì vào lại toàn màn hình.
+  $('examArea').addEventListener('click', function () {
+    if (state.examActive && !state.submitted && !laCheDoToanManHinh()) vaoToanManHinh();
+  });
+
+  var area = $('examArea');
+  area.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  ['copy', 'cut', 'paste'].forEach(function (evt) {
+    area.addEventListener(evt, function (e) { e.preventDefault(); });
+  });
+  area.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'v'].indexOf(e.key.toLowerCase()) !== -1) e.preventDefault();
+  });
+
+  window.addEventListener('popstate', function () {
+    if (state.examActive && !state.submitted) {
+      history.pushState({ exam: true }, '');
+      hienCanhBao('Không thể quay lại trong khi đang làm bài.');
+    }
+  });
+  window.addEventListener('beforeunload', function (e) {
+    if (state.examActive && !state.submitted) {
+      e.preventDefault();
+      e.returnValue = 'Bài làm chưa được nộp. Bạn có chắc muốn rời khỏi trang?';
+    }
+  });
+}
+
+function hienCanhBao(msg) {
+  var b = $('warnBanner');
+  b.textContent = msg;
+  b.classList.remove('hidden');
+}
+
+function ghiNhanViPham(lyDo) {
+  if (!state.examActive || state.submitted) return;
+  var now = Date.now();
+  // Chống đếm trùng: visibilitychange + blur thường đi cùng một lần chuyển tab.
+  if (now - state.lastViolationAt < 1000) return;
+  state.lastViolationAt = now;
+  state.violations++;
+  $('violInfo').textContent = 'Vi phạm: ' + state.violations + ' lần';
+  if (state.violations >= MAX_VIOLATIONS) {
+    hienCanhBao('Bạn đã vi phạm lần thứ 3 (' + lyDo + '). Hệ thống đang tự nộp bài...');
+    nopBai(false);
+  } else {
+    hienCanhBao('CẢNH BÁO lần ' + state.violations + '/' + MAX_VIOLATIONS +
+      ': Bạn vừa ' + lyDo + '. Nếu đủ 3 lần, hệ thống sẽ tự nộp bài và đánh dấu VI PHẠM.');
+  }
+}
+
+/* ---------------- Nộp bài ---------------- */
+
+function thuThapDapAn() {
+  var answers = { mcq: {}, ds: {} };
+  for (var i = 0; i < state.mcq.length; i++) {
+    var c = document.querySelector('input[name="mcq-' + i + '"]:checked');
+    if (c) answers.mcq[String(i)] = Number(c.value);
+  }
+  for (var j = 0; j < state.ds.length; j++) {
+    var dq = state.ds[j];
+    var obj = {};
+    var coGi = false;
+    for (var s = 0; s < dq.statements.length; s++) {
+      var lab = dq.statements[s].label;
+      var r = document.querySelector('input[name="ds-' + j + '-' + lab + '"]:checked');
+      if (r) { obj[lab] = (r.value === 'true'); coGi = true; }
+    }
+    if (coGi) answers.ds[String(j)] = obj;
+  }
+  return answers;
+}
+
+/* Nộp bài có tự thử lại: cả lớp nộp cùng lúc, máy chủ xếp hàng xử lí lần lượt.
+   Thử lại tối đa 6 lần với khoảng chờ tăng dần + ngẫu nhiên để giãn tải.
+   Lỗi "đã nộp bài" / "phiên không tồn tại" KHÔNG thử lại: bài có thể đã ghi nhận,
+   học sinh báo giáo viên kiểm tra KetQua thay vì làm lại. */
+function guiNopBai(answers, practicalText, lan) {
+  lan = lan || 1;
+  hienCanhBao('Đang nộp bài' + (lan > 1 ? ' (lần ' + lan + ')' : '') +
+    '... Không đóng tab, không tắt máy, chờ màn hình kết quả.');
+  return goiServer('submitExam', state.attemptId, answers, state.violations, practicalText)
+    .catch(function (err) {
+      var msg = err && err.message ? err.message : '';
+      if (/đã nộp bài|không tồn tại/.test(msg)) throw err;
+      if (lan >= 6) throw err;
+      var cho = Math.min(25000, 2000 * Math.pow(2, lan - 1)) + Math.floor(Math.random() * 3000);
+      return new Promise(function (resolve) { setTimeout(resolve, cho); })
+        .then(function () { return guiNopBai(answers, practicalText, lan + 1); });
+    });
+}
+
+function nopBai(thuCong) {
+  if (state.submitted) return;
+  var chuaLam = state.totalQuestions - demDaLam();
+  if (thuCong) {
+    var msg = 'Bạn có chắc muốn nộp bài?';
+    if (chuaLam > 0) msg += ' Bạn còn ' + chuaLam + ' câu chưa làm.';
+    hienHopThoai(msg, true).then(function (ok) { if (ok) thucHienNop(false); });
+    return;
+  }
+  thucHienNop(true);
+}
+function thucHienNop(tuDong) {
+  state.submitted = true;
+  if (state.timerId) clearInterval(state.timerId);
+  $('btnSubmit').disabled = true;
+  $('btnSubmit2').disabled = true;
+  var inputs = $('examArea').querySelectorAll('input, textarea');
+  for (var ii = 0; ii < inputs.length; ii++) inputs[ii].disabled = true;
+  var practicalText = '';
+  var pt = $('practicalText');
+  if (pt) practicalText = pt.value;
+  var tre = thuCong ? 0 : Math.floor(Math.random() * 15000);
+  if (tre > 0) hienCanhBao('Hết giờ. Hệ thống sẽ tự nộp bài trong ít giây nữa, không đóng tab...');
+  setTimeout(function () {
+  guiNopBai(thuThapDapAn(), practicalText).then(function (res) {
+    state.examActive = false;
+    thoatToanManHinh();
+    hienKetQua(res);
+  }).catch(function (err) {
+    // Giữ khóa đáp án: bài đã chốt khi bấm nộp/hết giờ, chỉ mở nút để nộp lại
+    // đúng bài đó, không cho sửa đáp án sau khi đã chốt.
+    state.submitted = false;
+    $('btnSubmit').disabled = false;
+    $('btnSubmit2').disabled = false;
+    if (/đã nộp bài|không tồn tại/.test(err.message || '')) {
+      hienHopThoai('Hệ thống báo: ' + err.message + ' Bài của bạn có thể đã được ghi nhận. Không làm lại, không tải lại trang — báo ngay cho giáo viên kiểm tra kết quả.', false);
+    } else {
+      hienHopThoai('Nộp bài chưa thành công: ' + err.message + ' Hãy bấm Nộp bài lại. Nếu lỗi lặp lại, báo ngay cho giáo viên.', false);
+    }
+  });
+  }, tre);
+}
+
+function hienKetQua(res) {
+  $('screen-exam').classList.add('hidden');
+  $('screen-result').classList.remove('hidden');
+  $('resultWho').textContent = state.hoTen + ' — Lớp ' + state.lop + ' — Tin 11 — cuối HK1 — ' + tenMaDe(state.testId);
+  var html = '<p><b>Bài làm đã được ghi nhận.</b></p>' +
+    '<p>Điểm trắc nghiệm và điểm bài thực hành <b>không hiển thị tại đây</b>; giáo viên sẽ chấm bài thực hành và công bố điểm sau.</p>';
+  if (res.status === 'VI PHẠM') html += '<p class="err">Bài làm bị đánh dấu VI PHẠM (3 lần rời khỏi cửa sổ làm bài).</p>';
+  $('resultScore').innerHTML = html;
+  $('resultViol').textContent = res.violations > 0
+    ? 'Số lần vi phạm: ' + res.violations + ' lần.'
+    : 'Không có vi phạm.';
+  window.scrollTo(0, 0);
+}
+
+</script>
+<div id="modalOverlay" class="hidden" role="dialog" aria-modal="true"><div id="modalBox"><div id="modalText"></div><div class="row"><button class="btn btn-secondary" id="modalCancel" type="button">Quay lại</button><button class="btn btn-danger" id="modalOk" type="button">Đồng ý nộp bài</button></div></div></div>
+</body>
+</html>
